@@ -31,8 +31,14 @@ def count_total_parameters(model):
     # 先用迭代器取参数，再用numel求参数数，再求和
     return sum (p.numel () for p in model.parameters ())
 
-# Step 3 - is_model_4bit_quantized (not yet solved)
-# TODO: implement
+# Step 3 - is_model_4bit_quantized
+def is_model_4bit_quantized(model):
+    """Return True if any submodule of `model` is a bitsandbytes 4-bit linear layer."""
+    # TODO: walk the model's submodules and check for a bitsandbytes Linear4bit instance
+    """Return True if any submodule of `model` is a bitsandbytes 4-bit linear layer."""
+    import bitsandbytes as bnb
+    #modules是一个查找模型子模块的迭代器
+    return any(isinstance(m, bnb.nn.Linear4bit) for m in model.modules())
 
 # Step 4 - ensure_pad_token (not yet solved)
 # TODO: implement
