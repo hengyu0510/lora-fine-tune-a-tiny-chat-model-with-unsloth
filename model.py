@@ -56,8 +56,21 @@ def get_lora_target_modules():
     # TODO: return the list of attention projection module names LoRA should adapt
     return ["q_proj", "k_proj", "v_proj", "o_proj"]
 
-# Step 6 - attach_lora_adapters (not yet solved)
-# TODO: implement
+# Step 6 - attach_lora_adapters
+def attach_lora_adapters(model, r=8, lora_alpha=16, target_modules=None):
+    """Wrap the base model with LoRA adapters and return the PEFT model."""
+    from unsloth import FastLanguageModel
+
+    if target_modules is None:
+        target_modules = ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+    model = FastLanguageModel.get_peft_model(
+        model,
+        r=r,
+        lora_alpha=lora_alpha,
+        target_modules=target_modules,
+    )
+    return model
 
 # Step 7 - count_trainable_parameters (not yet solved)
 # TODO: implement
