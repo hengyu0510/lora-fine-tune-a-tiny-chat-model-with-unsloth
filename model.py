@@ -83,8 +83,29 @@ def trainable_fraction(trainable_count, total_count):
     # TODO: return the fraction of parameters that are trainable.
     return trainable_count / total_count
 
-# Step 9 - build_instruction_examples (not yet solved)
-# TODO: implement
+# Step 9 - build_instruction_examples
+def build_instruction_examples():
+    """Return a small list of {'instruction', 'response'} dicts for SFT."""
+    # 自己造几个例子
+    examples =[
+        {
+            "instruction":"请你回答五个中国的城市",
+            "response":"成都，重庆，绵阳，六盘水，贵州",
+        },
+        {
+            "instruction":"give a solution about how to solve the equation x^2-5x+6=0",
+            "response":"x^2 - 5x + 6 = 0 can be written as (x-2)(x-3) = 0, so x=2 or x=3",
+        },
+        {
+            "instruction":"说出中国的四个领导人",
+            "response":"习近平，李强，张国清，王毅",
+        },
+        {
+            "instruction":"translate \"hello world\" into Chinese",
+            "response":"你好世界",
+        },
+    ]
+    return examples
 
 # Step 10 - format_instruction_example (not yet solved)
 # TODO: implement
